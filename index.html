@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/apps/intro/intro.js?v=5"></script>
+<meta name="description" content="Extensions by CRB.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#030303" id="themeColor">
+<title>Extensions — CRB</title>
+<link rel="icon" href="/Claude/plain/icon.svg" type="image/svg+xml">
+<script>
+/* Set theme before first paint to avoid a flash. */
+(function () { var t = null; try { t = localStorage.getItem('plain.theme'); } catch (e) {}
+  if (t !== 'dark' && t !== 'light') t = 'dark';
+  document.documentElement.setAttribute('data-theme', t); })();
+</script>
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#666;--line:#e5e5e5;--hover:#f6f6f6;--btn:#111;--btnfg:#fff}
+[data-theme=dark]{--bg:#000;--fg:#eee;--mut:#9a9a9a;--line:#2a2a2a;--hover:#111;--btn:#eee;--btnfg:#000}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Helvetica,Arial,sans-serif}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 40px max(16px,env(safe-area-inset-right))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.logo{font-weight:800;font-size:20px;letter-spacing:.06em;text-decoration:none}
+.right{display:flex;align-items:center;gap:8px}
+select,.iconbtn{height:40px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 10px;cursor:pointer}
+select{max-width:46vw}
+.iconbtn{width:40px;padding:0;display:inline-grid;place-items:center}
+.navbtn{height:40px;border:1px solid var(--line);border-radius:8px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+.navbtn:hover{background:var(--hover)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+footer{color:var(--mut);font-size:13px;padding:28px 0 8px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:480px){header{gap:8px;flex-wrap:wrap}.right{gap:6px;flex-wrap:wrap;justify-content:flex-end}select{max-width:34vw}.navbtn{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="/apps/crb.css?v=5">
+<script defer src="/apps/directory.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/Claude/" aria-label="CRB — Projects">CRB</a>
+    <div class="right">
+      <a class="navbtn" href="/Claude/">Projects</a>
+      <a class="navbtn" href="/apps/">Apps</a>
+      <a class="navbtn" href="/websites/">Websites</a>
+      <a class="navbtn" href="/learning/">Learning</a>
+      <a class="navbtn" href="/research/">Research</a>
+      <a class="navbtn" href="/games/">Games</a>
+      <a class="navbtn" href="/DIY/">DIY</a>
+      <a class="navbtn" href="/extensions/" aria-current="page">Extensions</a>
+      <a class="navbtn" href="/apps/crimson/renderer/" title="Crimson in your browser">Crimson</a>
+      <a class="navbtn" href="/OLLM/" title="OLLM, the local AI workspace">OLLM</a>
+      <label class="vh" for="lang" data-t="language">Language</label>
+      <select id="lang"></select>
+      <button class="iconbtn" id="theme" type="button" aria-label="Dark mode"></button>
+    </div>
+  </header>
+  <main style="padding:clamp(72px,18vh,180px) 0;text-align:center">
+    <h1 class="crb-heading">Extensions</h1>
+    <p style="font-size:16px;color:var(--mut)">Extensions coming soon.</p>
+  </main>
+  <footer><span>Extensions</span><a href="https://github.com/brknue/extensions">GitHub</a></footer>
+</div>
+<script src="/Claude/plain/i18n.js?v=ef67e6073e"></script>
+<script>
+(function(){
+  const root=document.documentElement, theme=document.querySelector('#theme'), select=document.querySelector('#lang');
+  const translations=window.PLAIN_I18N || {en:{_n:'English'}};
+  function save(key,value){try{localStorage.setItem('plain.'+key,value)}catch(e){}}
+  let lang='en';
+  try{lang=localStorage.getItem('plain.lang') || navigator.language.split('-')[0]}catch(e){}
+  Object.entries(translations).forEach(([code,t])=>select.add(new Option(t._n,code)));
+  select.value=translations[lang]?lang:'en';
+  function paint(){
+    const dark=root.dataset.theme==='dark', t=translations[select.value];
+    theme.textContent=dark?'☀':'☾';
+    theme.title=dark?(t.light||'Light mode'):(t.dark||'Dark mode');
+    theme.setAttribute('aria-label',theme.title);
+    document.querySelector('#themeColor').content=dark?'#030303':'#faf9f7';
+    const messages={de:'Erweiterungen folgen bald.',tr:'Eklentiler yakında burada.',es:'Próximamente habrá extensiones.',fr:'Extensions à venir.',it:'Estensioni in arrivo.',pt:'Extensões em breve.'};
+    const message=document.querySelector('main p');
+    message.lang=messages[select.value]?select.value:'en';
+    message.textContent=messages[select.value]||'Extensions coming soon.';
+  }
+  theme.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';save('theme',root.dataset.theme);paint()};
+  select.onchange=()=>{save('lang',select.value);paint()};
+  paint();
+})();
+</script>
+</body></html>
