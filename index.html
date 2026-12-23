@@ -36,6 +36,18 @@ select{max-width:46vw}
 :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 footer{color:var(--mut);font-size:13px;padding:28px 0 8px;display:flex;flex-wrap:wrap;gap:6px 14px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),560px));gap:14px}
+.app{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.app .top{display:flex;align-items:center;gap:12px}
+.app .ico{width:44px;height:44px;border-radius:10px;flex:0 0 auto}
+.app h2{margin:0;font-size:20px}
+.app .plat{color:var(--mut);font-size:12px;letter-spacing:.02em;margin-top:2px}
+.app p,.app ol{margin:0;color:var(--mut);font-size:14px}
+.app ol{padding-inline-start:20px}
+.app li+li{margin-top:4px}
+.app code{color:var(--fg);overflow-wrap:anywhere;user-select:all}
+.app .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.app .row a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:9px;text-decoration:none;padding:0 16px;font-weight:600}
 @media (max-width:480px){header{gap:8px;flex-wrap:wrap}.right{gap:6px;flex-wrap:wrap;justify-content:flex-end}select{max-width:34vw}.navbtn{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -62,9 +74,21 @@ footer{color:var(--mut);font-size:13px;padding:28px 0 8px;display:flex;flex-wrap
       <button class="iconbtn" id="theme" type="button" aria-label="Dark mode"></button>
     </div>
   </header>
-  <main style="padding:clamp(72px,18vh,180px) 0;text-align:center">
+  <main>
     <h1 class="crb-heading">Extensions</h1>
-    <p style="font-size:16px;color:var(--mut)">Extensions coming soon.</p>
+    <ul class="apps">
+      <li class="app">
+        <div class="top"><img class="ico" src="jelly-board/icon.svg" alt="" width="44" height="44"><div><h2>Jelly Board</h2><div class="plat">Firefox 140+ · 1.2.0</div></div></div>
+        <p data-m="desc">Turns the chess.com and lichess board into a flowing two-tone liquid with pieces that wobble. Looks only: no engine, no hints.</p>
+        <div class="row"><a class="primary" id="zip" href="jelly-board/jelly-board.zip" download>Download all files (.zip)</a></div>
+        <ol>
+          <li data-m="step1">Download the file. Don't unzip it.</li>
+          <li><span data-m="step2">In Firefox on your computer, open this address:</span> <code dir="ltr">about:debugging#/runtime/this-firefox</code></li>
+          <li data-m="step3">Click “Load Temporary Add-on…” and choose the file.</li>
+        </ol>
+        <p data-m="note">Firefox removes it when you close the browser. Repeat steps 2 and 3 to load it again.</p>
+      </li>
+    </ul>
   </main>
   <footer><span>Extensions</span><a href="https://github.com/brknue/extensions">GitHub</a></footer>
 </div>
@@ -73,6 +97,15 @@ footer{color:var(--mut);font-size:13px;padding:28px 0 8px;display:flex;flex-wrap
 (function(){
   const root=document.documentElement, theme=document.querySelector('#theme'), select=document.querySelector('#lang');
   const translations=window.PLAIN_I18N || {en:{_n:'English'}};
+  /* English is the text in the page. */
+  const messages={
+    de:{desc:'Verwandelt das Brett auf chess.com und lichess in eine fließende, zweifarbige Flüssigkeit mit wackelnden Figuren. Nur Optik: keine Engine, keine Tipps.',step1:'Lade die Datei herunter. Nicht entpacken.',step2:'Öffne in Firefox am Computer diese Adresse:',step3:'Klicke auf „Temporäres Add-on laden…“ und wähle die Datei aus.',note:'Firefox entfernt es, wenn du den Browser schließt. Wiederhole die Schritte 2 und 3, um es wieder zu laden.'},
+    tr:{desc:'chess.com ve lichess tahtasını, taşları sallanan, akışkan iki renkli bir sıvıya dönüştürür. Yalnızca görünüm: motor yok, ipucu yok.',step1:'Dosyayı indir. Arşivden çıkarma.',step2:'Bilgisayarındaki Firefox’ta şu adresi aç:',step3:'“Geçici eklenti yükle…” düğmesine tıkla ve dosyayı seç.',note:'Tarayıcıyı kapattığında Firefox eklentiyi kaldırır. Yeniden yüklemek için 2. ve 3. adımları tekrarla.'},
+    es:{desc:'Convierte el tablero de chess.com y lichess en un líquido fluido de dos tonos con piezas que tiemblan. Solo cambia el aspecto: sin motor ni pistas.',step1:'Descarga el archivo. No lo descomprimas.',step2:'En Firefox, en tu ordenador, abre esta dirección:',step3:'Haz clic en «Cargar complemento temporal…» y elige el archivo.',note:'Firefox lo quita al cerrar el navegador. Repite los pasos 2 y 3 para volver a cargarlo.'},
+    fr:{desc:'Transforme l’échiquier de chess.com et de lichess en un liquide bicolore ondulant, avec des pièces qui tremblotent. Purement visuel : ni moteur, ni indices.',step1:'Téléchargez le fichier. Ne le décompressez pas.',step2:'Dans Firefox sur votre ordinateur, ouvrez cette adresse :',step3:'Cliquez sur « Charger un module complémentaire temporaire… » et choisissez le fichier.',note:'Firefox le retire à la fermeture du navigateur. Répétez les étapes 2 et 3 pour le recharger.'},
+    it:{desc:'Trasforma la scacchiera di chess.com e lichess in un liquido bicolore che scorre, con pezzi che tremolano. Cambia solo l’aspetto: nessun motore, nessun suggerimento.',step1:'Scarica il file. Non estrarlo.',step2:'In Firefox sul computer, apri questo indirizzo:',step3:'Fai clic su “Carica componente aggiuntivo temporaneo…” e scegli il file.',note:'Firefox lo rimuove quando chiudi il browser. Ripeti i passaggi 2 e 3 per caricarlo di nuovo.'},
+    pt:{desc:'Transforma o tabuleiro do chess.com e do lichess em um líquido fluido de dois tons, com peças que balançam. Só muda o visual: sem engine, sem dicas.',step1:'Baixe o arquivo. Não o descompacte.',step2:'No Firefox do computador, abra este endereço:',step3:'Clique em “Carregar extensão temporária…” e escolha o arquivo.',note:'O Firefox a remove quando você fecha o navegador. Repita os passos 2 e 3 para carregá-la de novo.'}
+  };
   function save(key,value){try{localStorage.setItem('plain.'+key,value)}catch(e){}}
   let lang='en';
   try{lang=localStorage.getItem('plain.lang') || navigator.language.split('-')[0]}catch(e){}
@@ -84,10 +117,13 @@ footer{color:var(--mut);font-size:13px;padding:28px 0 8px;display:flex;flex-wrap
     theme.title=dark?(t.light||'Light mode'):(t.dark||'Dark mode');
     theme.setAttribute('aria-label',theme.title);
     document.querySelector('#themeColor').content=dark?'#030303':'#faf9f7';
-    const messages={de:'Erweiterungen folgen bald.',tr:'Eklentiler yakında burada.',es:'Próximamente habrá extensiones.',fr:'Extensions à venir.',it:'Estensioni in arrivo.',pt:'Extensões em breve.'};
-    const message=document.querySelector('main p');
-    message.lang=messages[select.value]?select.value:'en';
-    message.textContent=messages[select.value]||'Extensions coming soon.';
+    document.querySelector('#zip').textContent=t.zip||translations.en.zip;
+    const m=messages[select.value];
+    document.querySelectorAll('[data-m]').forEach(el=>{
+      el.dataset.en=el.dataset.en||el.textContent;
+      el.lang=m?select.value:'en';
+      el.textContent=m?m[el.dataset.m]:el.dataset.en;
+    });
   }
   theme.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';save('theme',root.dataset.theme);paint()};
   select.onchange=()=>{save('lang',select.value);paint()};
